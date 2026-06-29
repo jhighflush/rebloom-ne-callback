@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>NextEngine OAuth Callback</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: system-ui, -apple-system, "Helvetica Neue", sans-serif;
+         max-width: 640px; margin: 40px auto; padding: 0 16px; line-height: 1.6; }
+  h1 { font-size: 1.25rem; }
+  .row { margin: 16px 0; }
+  .label { font-weight: 600; font-size: .85rem; color: #666; }
+  .val { font-family: ui-monospace, "SF Mono", Menlo, monospace;
+         background: #f3f3f3; border: 1px solid #ddd; border-radius: 6px;
+         padding: 10px 12px; word-break: break-all; user-select: all; }
+  .val.dark { } @media (prefers-color-scheme: dark){ .val{ background:#222; border-color:#444; } }
+  button { font-size: .85rem; padding: 6px 12px; border-radius: 6px; cursor: pointer; }
+  .none { color: #b00; }
+  .hint { font-size: .8rem; color: #888; margin-top: 24px; }
+</style>
+</head>
+<body>
+  <h1>NextEngine OAuth Callback</h1>
+  <p>このページは NextEngine のアプリ認可後に <code>uid</code> と <code>state</code> を受け取るための一時的な受け皿です。下の値を控えて、トークン取得処理に渡してください。</p>
+
+  <div class="row">
+    <div class="label">uid</div>
+    <div id="uid" class="val none">（URLに uid がありません）</div>
+  </div>
+  <div class="row">
+    <div class="label">state</div>
+    <div id="state" class="val none">（URLに state がありません）</div>
+  </div>
+
+  <div class="row">
+    <button id="copy" type="button">uid と state をまとめてコピー</button>
+    <span id="copied" style="margin-left:8px;color:#080;display:none;">コピーしました</span>
+  </div>
+
+  <p class="hint">このページは値を表示するだけで、どこへも送信しません（外部通信なし）。検索エンジンにも登録されません。</p>
+
+<script>
+  (function () {
+    var q = new URLSearchParams(window.location.search);
+    var uid = q.get('uid');
+    var state = q.get('state');
+    function set(id, v) {
+      var el = document.getElementById(id);
+      if (v) { el.textContent = v; el.classList.remove('none'); }
+    }
+    set('uid', uid);
+    set('state', state);
+    document.getElementById('copy').addEventListener('click', function () {
+      var text = 'uid=' + (uid || '') + '\nstate=' + (state || '');
+      navigator.clipboard.writeText(text).then(function () {
+        var c = document.getElementById('copied');
+        c.style.display = 'inline';
+        setTimeout(function () { c.style.display = 'none'; }, 2000);
+      });
+    });
+  })();
+</script>
+</body>
+</html>
